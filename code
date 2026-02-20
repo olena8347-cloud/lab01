@@ -1,0 +1,14 @@
+import requests
+import urllib.parse
+
+function = input("Введіть функцію: ")
+
+encoded = urllib.parse.quote(function)
+
+url = f"https://newton.vercel.app/api/v2/zeroes/{encoded}"
+
+response = requests.get(url)
+
+data = response.json()
+
+print("Нулі функції:", data["result"])
